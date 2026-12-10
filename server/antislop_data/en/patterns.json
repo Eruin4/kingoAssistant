@@ -1,0 +1,31 @@
+{
+  "sources": [
+    {
+      "file": "slop_words_2025-04-07.json",
+      "kind": "word",
+      "weight": 1.0
+    },
+    {
+      "file": "slop_phrases_2025-04-07.json",
+      "kind": "phrase",
+      "weight": 2.0
+    }
+  ],
+  "regexes": [
+    {
+      "pattern": "not [^.!?]{3,60} but",
+      "prefix": "not",
+      "weight": 2.0
+    },
+    {
+      "pattern": "each(?:\\s*\\w+\\s*|\\s*)a",
+      "prefix": "each",
+      "weight": 2.0
+    },
+    {
+      "pattern": "every(?:\\s*\\w+\\s*|\\s*)a",
+      "prefix": "every",
+      "weight": 2.0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Data from Antislop Sampler by Sam Paech and contributors
+https://github.com/sam-paech/antislop-sampler
+Revision: 0ae330e98fbe6f09351f2d1063a51956378a44b2
+Retrieved: 2026-10-16
+Licensed under Apache License 2.0; see LICENSE alongside these files.
+Upstream provides no NOTICE file at this revision. This attribution was added
+by the HomeVoice integration, not supplied by upstream.
+
+The two dated JSON lists and slop_regexes.txt are unmodified upstream files.
+patterns.json is an integration manifest. It transcribes all three upstream
+regexes without the redundant (?i) flag (the detector applies IGNORECASE), and
+adds literal dispatch prefixes and local scoring weights. Upstream JSON numeric
+values are corpus frequencies, not detection weights. Local weights are 1 per
+word hit, 2 per phrase/regex hit. No inference/sampling code is included.
