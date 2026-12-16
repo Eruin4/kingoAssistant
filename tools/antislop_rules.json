@@ -1,0 +1,224 @@
+{
+  "exclude": [
+    ".git",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "node_modules",
+    "vendor",
+    "generated",
+    "build",
+    "dist",
+    "models",
+    "recordings",
+    "logs",
+    "state",
+    "tests/fixtures/antislop"
+  ],
+  "extensions": [
+    ".py",
+    ".sh",
+    ".ps1",
+    ".yml",
+    ".yaml",
+    ".json",
+    ".toml",
+    ".ini",
+    ".cfg",
+    ".env",
+    ".md"
+  ],
+  "ignore_marker": "antislop: ignore",
+  "ignore_comments": [
+    "^!",
+    "^coding[:=]",
+    "^.*-\\*-.*coding",
+    "^(?:type:|noqa\\b|pylint:|pragma:|fmt:)"
+  ],
+  "license_pattern": "(?i)copyright|SPDX-License-Identifier|licensed under|permission is hereby granted|all rights reserved",
+  "comment_rules": {
+    "comment-step": "(?i)^(?:step\\s*\\d+\\s*[:.)-]|\\d+[.)]\\s+|(?:first|next|finally)\\s*[, :])",
+    "comment-narrator": "(?i)^this (?:function|method|class|module|code|block) (?:handles?|does|is responsible for|performs?|returns?|creates?|processes?)\\b",
+    "comment-divider": "[=*_~\\-\u2500\u2501\u2550]{4,}|[\u250c\u2510\u2514\u2518\u2554\u2557\u255a\u255d\u2502\u2551]|^[A-Z][A-Z /_-]{3,}$",
+    "comment-hedging": "(?i)\\b(?:should work|probably fine|might fail|hopefully|should be (?:fine|okay|ok))\\b",
+    "comment-label": "(?i)^(?:(?:main|core|business) logic|helper (?:function|method)s?|error handling|entry point|note: this is important|important: please read)[.!:]?$",
+    "comment-emoji": "[\\U0001f300-\\U0001faff\\u2705\\u274c\\u2728]",
+    "comment-end": "(?i)^end (?:of (?:the )?)?(?:function|method|class|if|loop|for|while|block)\\b"
+  },
+  "obvious_verbs": [
+    "initialize",
+    "initialise",
+    "set",
+    "get",
+    "return",
+    "increment",
+    "decrement",
+    "import",
+    "create",
+    "call",
+    "print",
+    "load",
+    "save",
+    "validate",
+    "delete",
+    "update",
+    "add",
+    "loop"
+  ],
+  "noise_words": [
+    "a",
+    "an",
+    "the",
+    "to",
+    "of",
+    "this",
+    "function",
+    "method",
+    "class",
+    "variable",
+    "value",
+    "returns",
+    "return",
+    "parameters",
+    "param",
+    "args",
+    "and",
+    "is",
+    "it"
+  ],
+  "why_pattern": "(?i)\\b(?:because|since|avoid|prevent|requires?|must|cannot|can't|so that|workaround|noexec|protocol|retry|retries|race|compatibility)\\b",
+  "placeholder_pattern": "\\b(?:TODO|FIXME|XXX)\\b",
+  "commented_code_pattern": "^(?:(?:async\\s+)?(?:def|class|if|elif|else|for|while|try|except|with)\\b.*:|(?:from\\s+\\S+\\s+)?import\\s+|return(?:\\s|$)|raise\\s+|[\\w.]+\\s*(?:[+*/-]?=(?!=))|[\\w.]+\\(.*\\)\\s*$)",
+  "abstract_decorators": [
+    "abstractmethod",
+    "abstractclassmethod",
+    "abstractstaticmethod"
+  ],
+  "interface_bases": [
+    "Protocol"
+  ],
+  "stub_exception_names": [
+    "NotImplementedError"
+  ],
+  "stub_text_pattern": "(?i)\\bnot implemented\\b|\\bimplementation (?:goes|here)\\b",
+  "scaffold_values": [
+    null,
+    false,
+    "",
+    0
+  ],
+  "generic_messages": [
+    "error",
+    "failed",
+    "failure",
+    "an error occurred",
+    "something went wrong",
+    "unknown error",
+    "operation failed"
+  ],
+  "error_log_methods": [
+    "error",
+    "exception",
+    "critical",
+    "warning"
+  ],
+  "secret_name_pattern": "(?i)(?:^|_)(?:api_?key|secret(?:_key)?|password|passwd|access_token|auth_token|private_key|token|fake_key)(?:$|_)",
+  "secret_nonvalue_pattern": "(?i)(?:_file|_path|_dir|_name|_header|_config|_cache|_env|_pattern|_patterns)$",
+  "secret_min_length": 8,
+  "secret_value_patterns": {
+    "private-key": "-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",
+    "aws-access-key": "\\b(?:AKIA|ASIA)[A-Z0-9]{16}\\b",
+    "github-token": "\\bgh[pousr]_[A-Za-z0-9]{20,}\\b",
+    "service-token": "\\b(?:sk-[A-Za-z0-9_-]{20,}|xox[baprs]-[A-Za-z0-9-]{10,})\\b"
+  },
+  "quoted_assignment_pattern": "(?i)[\"']?([A-Za-z_][A-Za-z_0-9]*)[\"']?\\s*[:=]\\s*[\"']([^\"'\\n]+)[\"']",
+  "unquoted_assignment_pattern": "(?i)^\\s*(?:export\\s+)?([A-Za-z_][A-Za-z_0-9]*)\\s*[:=]\\s*([^\\s\"'#$][^\\r\\n]*)$",
+  "rules": {
+    "comment-obvious": {
+      "severity": "warning",
+      "message": "Comment repeats the adjacent code"
+    },
+    "comment-step": {
+      "severity": "warning",
+      "message": "Numbered or narrated workflow comment"
+    },
+    "comment-narrator": {
+      "severity": "warning",
+      "message": "Narrator comment"
+    },
+    "comment-divider": {
+      "severity": "warning",
+      "message": "Decorative divider or uppercase banner"
+    },
+    "comment-hedging": {
+      "severity": "warning",
+      "message": "Hedging comment"
+    },
+    "comment-label": {
+      "severity": "warning",
+      "message": "Empty category label"
+    },
+    "comment-signature": {
+      "severity": "warning",
+      "message": "Docstring repeats the signature"
+    },
+    "comment-emoji": {
+      "severity": "warning",
+      "message": "Decorative emoji in comment"
+    },
+    "comment-end": {
+      "severity": "warning",
+      "message": "Redundant end marker"
+    },
+    "placeholder-marker": {
+      "severity": "warning",
+      "message": "Unresolved task marker"
+    },
+    "stub-body": {
+      "severity": "error",
+      "message": "Stub body or scaffolding return"
+    },
+    "commented-code": {
+      "severity": "warning",
+      "message": "Commented-out code"
+    },
+    "empty-except": {
+      "severity": "warning",
+      "message": "Exception handler does nothing"
+    },
+    "silent-fallback": {
+      "severity": "warning",
+      "message": "Exception handler silently substitutes a default or continues"
+    },
+    "generic-error": {
+      "severity": "warning",
+      "message": "Error message lacks operation context"
+    },
+    "dead-code": {
+      "severity": "warning",
+      "message": "Statically unreachable code"
+    },
+    "hardcoded-secret": {
+      "severity": "error",
+      "message": "secret-literal"
+    },
+    "parse-error": {
+      "severity": "warning",
+      "message": "Cannot parse source; review manually"
+    }
+  },
+  "secret_interpolation_pattern": "[$%{}]",
+  "error_dict_keys": [
+    "error"
+  ],
+  "fallback_return_values": [
+    null,
+    false,
+    "",
+    0
+  ],
+  "diagnostic_calls": [
+    "sys.stdout.write",
+    "sys.stderr.write"
+  ]
+}
